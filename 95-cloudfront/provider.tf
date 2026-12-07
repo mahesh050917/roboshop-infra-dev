@@ -9,7 +9,7 @@ terraform {
     bucket = "roboshop-dev-remote-state09"
     region = "us-east-1"
     encrypt = true 
-    key = "roboshop-acm.tfstate"
+    key = "roboshop-cloudfrnt.tfstate"
     use_lockfile = true 
   }
 

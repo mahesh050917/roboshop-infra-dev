@@ -293,9 +293,31 @@ resource "aws_security_group_rule" "frontend_bastion" {
   source_security_group_id = data.aws_ssm_parameter.bastion_sg_id.value
 }
 
+resource "aws_security_group_rule" "openvpn_internet" {
+  type              = "ingress"
+  from_port         = 22
+  to_port           = 22
+  protocol          = "tcp"
+  security_group_id = data.aws_ssm_parameter.openvpn_sg_id.value
+  cidr_blocks =  [ "0.0.0.0/0" ]
+}
 
+resource "aws_security_group_rule" "openvpn_https" {
+  type              = "ingress"
+  from_port         = 443
+  to_port           = 443
+  protocol          = "tcp"
+  security_group_id = data.aws_ssm_parameter.openvpn_sg_id.value
+  cidr_blocks =  [ "0.0.0.0/0" ]
+}
 
-
-
+resource "aws_security_group_rule" "openvpn_943" {
+  type              = "ingress"
+  from_port         = 943
+  to_port           = 943
+  protocol          = "tcp"
+  security_group_id = data.aws_ssm_parameter.openvpn_sg_id.value
+  cidr_blocks =  [ "0.0.0.0/0" ]
+}
 
 

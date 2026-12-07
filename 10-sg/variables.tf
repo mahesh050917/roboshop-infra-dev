@@ -14,6 +14,8 @@ variable "sg_name" {
              #backend alb
              "backend_alb","frontend","frontend_alb",
              #bastion
-             "bastion"
+             "bastion",
+             #openvpn
+             "openvpn"
              ]
 }
